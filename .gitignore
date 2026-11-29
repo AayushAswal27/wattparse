@@ -1,4 +1,4 @@
-data/
+/data/
 *.h5
 *.zip
 __pycache__/
@@ -6,7 +6,7 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 .pytest_cache/
-models/
+/models/
 
 .DS_Store
 *.log
