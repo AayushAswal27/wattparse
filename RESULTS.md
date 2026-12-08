@@ -189,7 +189,11 @@ sequence modelling adds nothing, and the fixed rule is more stable.
 
 ## Four appliances
 
-Threshold swept on a training house, applied once to the test house.
+Threshold swept on a training house, applied once to the test house. For the
+dish washer the sweep ran on house 2 from 2013-08-01 to 2013-10-01, which is
+inside house 2's training window (it ends 2013-10-10). Part of that sweep data
+was seen in training, so the dish washer threshold is less clean than the
+others.
 
 | Appliance | Peak W | Train house F1 | House 5 F1 | Drop |
 |---|---|---|---|---|
@@ -198,7 +202,9 @@ Threshold swept on a training house, applied once to the test house.
 | Washer dryer | 2487 | 0.960 (h1) | 0.233 | -76% |
 | Microwave | 1562 | 0.605 (h1) | 0.049 | -92% |
 
-seq2point beats both baselines on every appliance and every metric.
+Baselines were only run for the kettle and the dish washer. On both,
+seq2point has lower MAE and SAE and higher precision and F1. The baselines
+have higher recall, because they mark the appliance as on most of the time.
 
 ### Dish washer, house 5, 2014-08-01 to 09-01
 
@@ -428,6 +434,11 @@ find them.
 - Costing understates individual runs by ~54% for the same reason: the model
   catches part of each run. Monthly totals are within 4%.
 - Microwave does not transfer to house 5 (F1 0.049).
+- The dish washer threshold was swept on a period that overlaps house 2's
+  training data (see "Four appliances").
+- Washer dryer is still scored with `min_on_s = 1800`, which drops every run
+  shorter than 30 minutes from both truth and predictions. Its numbers were not
+  rechecked after the dish washer smoothing bug was fixed and may be inflated.
 - The dilation ablation, the LSTM state model and the house curve are single
   runs. Only the kettle headline result has three seeds.
 - The transfer characterisation rests on seven measurements and four

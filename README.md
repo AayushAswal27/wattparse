@@ -66,19 +66,32 @@ parameters.
 
 Trained on UK-DALE houses 1-4, tested on house 5, which the model never saw.
 
+Kettle, house 5:
+
 | Model | MAE (W) | SAE | Precision | Recall | F1 |
 |---|---|---|---|---|---|
 | NILMTK CO | 214.3 | 12.80 | 0.051 | 0.976 | 0.097 |
 | NILMTK FHMM | 193.8 | 11.46 | 0.061 | 0.972 | 0.114 |
-| **seq2point** | **28.2** | 1.13 | 0.509 | 0.788 | **0.615 ± 0.004** |
+| seq2point, mean of 3 seeds | 35.2 | 1.19-2.11 | 0.505 | 0.788 | 0.615 ± 0.004 |
 
-Kettle, three seeds. seq2point beats both baselines on every metric for every
-appliance tested.
+Every seq2point number in that row comes from the same three seeds, scored at
+a 1550 W decision threshold that was picked on house 4. MAE is 28.4, 35.3 and
+41.9 W across the seeds, and SAE ranges from 1.19 to 2.11, so the energy
+estimate varies between seeds more than the on/off detection does. The
+baselines are single runs scored at the default 1000 W threshold.
 
-Per-house random splits are not used — with sliding windows they place
+seq2point has lower MAE and SAE and higher precision and F1 than both
+baselines. It does not win on recall: CO and FHMM catch about 97% of kettle
+use against 79% for seq2point, but only because they mark the kettle as on far
+too often (CO has 8,970 false positives in the test week). Baselines were only
+run for the kettle and the dish washer, and the pattern is the same for both.
+
+Per-house random splits are not used: with sliding windows they place
 near-duplicate samples on both sides and inflate results. Decision thresholds
-are swept on a held-out period of a training house and applied once to the
-test house.
+are swept on a training house and applied once to the test house. For the dish
+washer, the sweep period on house 2 (August to September 2013) overlaps that
+house's training window, so that threshold was not picked on fully unseen
+data. Details are in RESULTS.md.
 
 ## Two findings the accuracy number does not show
 
